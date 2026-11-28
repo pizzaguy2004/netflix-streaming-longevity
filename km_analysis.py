@@ -29,6 +29,20 @@ df = mast_ntflx.drop([240, 218, 559, 407, 725, 791, 483, 375, 1049]).copy()
 df.at[639, 'tmdb_id'] = 228550
 df = df.reset_index(drop=True)
 
+#Checking Drift Assumption
+df['first_air_date'] = pd.to_datetime(df['first_air_date'], errors='coerce')
+df_valid = df.dropna(subset=['first_air_date']).copy()
+df_valid['era'] = np.where(
+    df_valid['first_air_date'].dt.year >= 2024, '2024–2026', 'Pre-2024'
+)
+
+pre = df_valid[df_valid['era'] == 'Pre-2024']
+post = df_valid[df_valid['era'] == '2024–2026']
+
+print(
+    df_valid.groupby('era')['duration_weeks'].agg(['count', 'median', 'mean'])
+)
+
 # 1. Seperating Data Based on Language (English vs Korean)
 enko = df[df['original_language'].isin(['en', 'ko'])].copy()
 
