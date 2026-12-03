@@ -1,7 +1,5 @@
 # Compares Cox hazard ratios WITH vs WITHOUT TMDB rating in the model, term by term.
 # Needs both summaries (run both model scripts first):
-#   cox_regression_summary_with_rating_keep_censored.csv   (model with rating)
-#   cox_regression_summary_no_rating_keep_censored.csv     (model without rating)
 # Both models keep the 29 right-censored shows (run the *_keep_censored.py scripts first).
 
 from pathlib import Path
@@ -11,13 +9,13 @@ import pandas as pd
 from matplotlib.lines import Line2D
 from matplotlib.ticker import FixedFormatter, FixedLocator, NullLocator
 
-from cox_regression_model_no_rating_keep_censored import load_model_data
+from cox_regression_model_no_rating import load_model_data
 
 
 ROOT = Path(__file__).resolve().parent
-WITH_PATH = ROOT / "cox_regression_summary_with_rating_keep_censored.csv"
-WITHOUT_PATH = ROOT / "cox_regression_summary_no_rating_keep_censored.csv"
-OUTPUT_PATH = ROOT / "cox_forest_rating_comparison_keep_censored.png"
+WITH_PATH = ROOT / "cox_regression_summary_v2.csv"
+WITHOUT_PATH = ROOT / "cox_regression_summary_no_rating.csv"
+OUTPUT_PATH = ROOT / "cox_forest_rating_comparison.png"
 
 C_WITH, C_WITHOUT = "#8B95A7", "#14866D"   # gray = with rating, green = without rating
 OFFSET = 0.13                              # vertical separation of the two intervals (smaller = closer)
@@ -36,7 +34,7 @@ def main() -> None:
 
     keep = [t for t in with_r.index
             if t.startswith(("C(genre)", "C(lang)"))
-            or t in ["vote_average_z", "log_episodes_z", "number_of_seasons_z"]]
+            or t in ["vote_average_z", "log_episodes_z"]]
 
     lang_names = {"ko": "Korean", "es": "Spanish", "ja": "Japanese", "other": "Other language"}
     rows = []
@@ -51,10 +49,7 @@ def main() -> None:
             label = f"TMDB rating (+1 SD = {model_data['vote_average'].std():.1f} points)"
             grp = "Other predictors"
         elif term == "log_episodes_z":
-            label, grp = "Log episode count (+1 SD)", "Other predictors"
-        else:
-            label = f"Number of seasons (+1 SD = {model_data['number_of_seasons'].std():.1f})"
-            grp = "Other predictors"
+            label, grp = "Log Season 1 episodes (+1 SD)", "Other predictors"
 
         w = with_r.loc[term]
         n = without_r.loc[term] if term in without_r.index else None   # rating row is absent
@@ -125,7 +120,7 @@ def main() -> None:
             f"({n_events:,} exits; {n_censored} censored); adjust for release month and year.",
             transform=ax.transAxes, fontsize=8.8, color="#4B5563", va="top")
     ax.text(0.0, -0.15,
-            "Continuous effects are per +1 SD; episode count is log-transformed. "
+            "Continuous effects are per +1 SD; Season 1 episode count is log-transformed. "
             "Estimates are associations, not causal effects.",
             transform=ax.transAxes, fontsize=8.8, color="#4B5563", va="top")
     fig.subplots_adjust(left=0.33, right=0.97, top=0.92, bottom=0.18)

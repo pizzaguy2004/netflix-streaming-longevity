@@ -22,7 +22,7 @@ def main() -> None:
 
     results = results[
         results["term"].str.startswith(("C(genre)", "C(lang)"))
-        | results["term"].isin(["vote_average_z", "log_episodes_z", "number_of_seasons_z"])
+        | results["term"].isin(["vote_average_z", "log_episodes_z"])
     ].copy()
 
     lang_names = {"ko": "Korean", "es": "Spanish", "ja": "Japanese", "other": "Other language"}
@@ -42,11 +42,7 @@ def main() -> None:
             labels.append(f"TMDB rating (+1 SD = {rating_sd:.1f} points)")
             groups.append("Other predictors")
         elif term == "log_episodes_z":
-            labels.append("Log episode count (+1 SD)")
-            groups.append("Other predictors")
-        else:
-            season_sd = model_data["number_of_seasons"].std()
-            labels.append(f"Number of seasons (+1 SD = {season_sd:.1f})")
+            labels.append("Log season-1 episodes (+1 SD)")
             groups.append("Other predictors")
 
     results["label"] = labels
@@ -97,7 +93,7 @@ def main() -> None:
     )
     ax.text(
         0.0, -0.14,
-        "Continuous effects are per +1 SD; episode count is log-transformed. Estimates are associations, not causal effects.",
+        "Continuous effects are per +1 SD; Season 1 episode count is log-transformed. Estimates are associations, not causal effects.",
         transform=ax.transAxes, fontsize=8.8, color="#4B5563", va="top",
     )
     fig.subplots_adjust(left=0.35, right=0.97, top=0.92, bottom=0.16)

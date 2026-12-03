@@ -18,8 +18,6 @@ def main() -> None:
     rating_sd = model_data["vote_average"].std()
     log_episode_mean = model_data["log_episodes"].mean()
     log_episode_sd = model_data["log_episodes"].std()
-    season_mean = model_data["number_of_seasons"].mean()
-    season_sd = model_data["number_of_seasons"].std()
 
     raw_profiles = [
         {"profile": "High-rated Korean drama (8.5)",
@@ -35,7 +33,7 @@ def main() -> None:
 
     profiles = pd.DataFrame([
         {"genre": row["genre"], "lang": row["lang"], "vote_average_z": (row["rating"] - rating_mean) / rating_sd,
-         "log_episodes_z": (np.log(10) - log_episode_mean) / log_episode_sd, "number_of_seasons_z": (1 - season_mean) / season_sd,
+         "log_episodes_z": (np.log(10) - log_episode_mean) / log_episode_sd,
          "release_month": "1", "release_year_decade": 0.5,}
         for row in raw_profiles
     ], index=[row["profile"] for row in raw_profiles])
@@ -71,7 +69,7 @@ def main() -> None:
     ax.set_axisbelow(True)
     ax.legend(frameon=False, loc="upper right", fontsize=8.7)
     ax.text(0.0, -0.17,
-        "All profiles: 1 season, 10 episodes, January 2025 release. "
+        "All profiles: 1 season, 10 Season 1 episodes, January 2025 release. "
         "Curves use the current v2 Cox model (1,209 shows; 29 right-censored).",
         transform=ax.transAxes, fontsize=8.8, color="#4B5563", va="top",
     )

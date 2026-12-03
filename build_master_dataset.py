@@ -3,6 +3,7 @@ import pandas as pd
 # Load datasets
 netflix_df = pd.read_csv("data/all-weeks-global.tsv", sep="\t")
 tmdb_df = pd.read_csv("data/netflix_tmdb_metadata.csv")
+season_metadata_df = pd.read_csv("data/netflix_tmdb_season_metadata.csv")
 netflix_df["week"] = pd.to_datetime(netflix_df["week"])
 exit_gap_weeks = 4
 
@@ -61,6 +62,14 @@ master_df = pd.merge(y_df, tmdb_df, on="show_title", how="inner")
 master_df["primary_genre"] = master_df["genres"].fillna("Unknown").apply(
     lambda x: x.split(", ")[0] if x != "Unknown" else "Unknown"
 )
+
+# Add the first season's episode count as a title-level predictor.
+season1_df = (
+    season_metadata_df.loc[season_metadata_df["season_number"] == 1]
+    .drop_duplicates("show_title")[["show_title", "season_episode_count"]]
+    .rename(columns={"season_episode_count": "season1_episodes"})
+)
+master_df = master_df.merge(season1_df, on="show_title", how="left")
 
 # Save master dataset
 master_df.to_csv("data/master_netflix_analysis.csv", index=False)
