@@ -1,5 +1,4 @@
-# Compares Cox hazard ratios WITH vs WITHOUT TMDB rating in the model, term by term.
-# Needs both summaries (run both model scripts first):
+# Compares Cox hazard ratios WITH vs WITHOUT TMDB rating in the model
 # Both models keep the 29 right-censored shows (run the *_keep_censored.py scripts first).
 
 from pathlib import Path

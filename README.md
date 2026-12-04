@@ -1,11 +1,29 @@
 # Netflix Streaming Longevity Analysis
 
+## Instructions for the Grader
+Run commands from the project root (`STA160_Final`) with Python and the required packages installed (`pandas`, `numpy`, `lifelines`, `statsmodels`, and `matplotlib`). The project data files are already in `data/`, so there is no need to rerun the TMDB download/API script.
+
+To reproduce the analyses and Cox regression figures, run:
+
+```bash
+python build_master_dataset.py
+python cox_regression_model.py
+python cox_regression_model_no_rating.py
+python plot_cox_regression_combined_v2.py
+python plot_cox_rating_comparison_keep_censored.py
+python plot_cox_predicted_survival_v2.py
+python km_analysis.py
+python summary_statistics.py
+python eda_weeks_in_top10_plot.py
+```
+
+`build_master_dataset.py` rebuilds `data/master_netflix_analysis.csv` from the supplied Netflix and TMDB CSVs. The Cox plotting scripts read the saved model summaries and write figures in the project folder. `eda_weeks_in_top10_plot.py` generates `duration_hist.png`, a histogram of show counts by weeks in the Top 10. `fetch_tmdb_metadata.py` is only needed to refresh the TMDB metadata and requires network access and a TMDB API key.
+
 ## Project Overview
 This project analyzes the key factors driving the chart longevity of TV shows on Netflix. By combining historical weekly global chart data from Netflix with external metadata from The Movie Database (TMDB) and IMDb, we apply exploratory data analysis, survival analysis, and statistical regression to quantify how content characteristics (such as genre, runtime, episode count, and season count) and audience ratings influence how long a show remains in the Global Top 10.
 
 ## Research Questions
 * **Question 1:** Which content features (e.g., genre tag, episode count, season count) and audience feedback signals (e.g., rating score, review volume) most significantly influence how many weeks a TV show remains in the Netflix Global Top 10?
-* **Question 2:** Do multi-season TV shows sustain chart longevity longer than single-season limited series, and does higher audience rating help prevent viewer decay across subsequent seasons?
 
 ## Project Goals
 * **Model Retention:** Apply statistical modeling and survival analysis (Kaplan-Meier estimates, Cox Proportional Hazards) to evaluate show decay off weekly charts over time.
