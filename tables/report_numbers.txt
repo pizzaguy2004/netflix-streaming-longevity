@@ -1,0 +1,87 @@
+== Sample accounting ==
+Unique Netflix TV titles: 1296
+Matched to TMDB (inner join): 1220  -> unmatched removed: 76
+Removed for missing release date: 1; for rating placeholder (0): 10
+Cox sample: 1209 shows; 1180 exits; 29 right-censored
+Shows with >= 100 season-1 episodes: 18
+Language counts (Cox): {'en': 583, 'other': 256, 'ko': 158, 'es': 139, 'ja': 73}
+
+== Rating / episode relationships ==
+Mean TMDB rating by language:
+lang
+en       7.18
+ko       7.97
+es       7.37
+ja       7.99
+other    7.04
+Mean TMDB rating by genre (lowest first):
+genre
+Reality                 6.77
+Documentary             7.12
+Crime                   7.22
+Comedy                  7.25
+Other (small genres)    7.26
+Mystery                 7.28
+Drama                   7.42
+Sci-Fi & Fantasy        7.47
+Action & Adventure      7.64
+Animation               7.81
+Pearson corr(rating, log season-1 episodes) = 0.266
+Pearson corr(rating, raw season-1 episodes) = 0.024
+
+== Full Cox model (with rating) ==
+                       exp(coef)  exp(coef) lower 95%  exp(coef) upper 95%      p
+covariate                                                                        
+vote_average_z             0.769                0.717                0.825  0.000
+C(lang)[T.ko]              0.817                0.665                1.004  0.055
+C(lang)[T.other]           1.443                1.229                1.695  0.000
+log_episodes_z             0.871                0.803                0.945  0.001
+C(genre)[T.Reality]        1.911                1.510                2.418  0.000
+C(genre)[T.Crime]          1.193                0.953                1.494  0.123
+release_year_decade        0.879                0.801                0.964  0.006
+C(release_month)[T.4]      1.343                1.027                1.757  0.031
+
+== Cox model without rating ==
+                       exp(coef)  exp(coef) lower 95%  exp(coef) upper 95%      p
+covariate                                                                        
+C(lang)[T.ko]              0.675                0.553                0.824  0.000
+C(lang)[T.other]           1.524                1.298                1.789  0.000
+log_episodes_z             0.829                0.763                0.899  0.000
+C(genre)[T.Reality]        2.237                1.777                2.816  0.000
+C(genre)[T.Crime]          1.231                0.984                1.541  0.069
+release_year_decade        0.842                0.768                0.923  0.000
+C(release_month)[T.4]      1.274                0.974                1.666  0.077
+
+Concordance: with rating 0.683; without 0.668
+
+Release month (11 dummies) joint LRT: chi2 = 11.26, df = 11, p = 0.421
+
+Schoenfeld: 6 of 27 terms with p < .05:
+                                  test_statistic       p
+C(genre)[T.Comedy]                        5.2437  0.0220
+C(genre)[T.Other (small genres)]          6.2323  0.0125
+C(genre)[T.Reality]                      13.7736  0.0002
+C(lang)[T.ko]                             5.6329  0.0176
+C(release_month)[T.10]                    8.8937  0.0029
+log_episodes_z                           20.3661  0.0000
+
+== Sensitivity: Cox after removing duplicates (n = 1200) ==
+                                  exp(coef)      p  exp(coef)_dedup  p_dedup
+covariate                                                                   
+C(genre)[T.Action & Adventure]        0.862  0.291            0.869    0.317
+C(genre)[T.Animation]                 2.373  0.000            2.388    0.000
+C(genre)[T.Comedy]                    1.467  0.000            1.480    0.000
+C(genre)[T.Crime]                     1.193  0.123            1.193    0.126
+C(genre)[T.Documentary]               2.243  0.000            2.261    0.000
+C(genre)[T.Mystery]                   1.054  0.748            1.060    0.723
+C(genre)[T.Other (small genres)]      0.897  0.544            0.908    0.590
+C(genre)[T.Reality]                   1.911  0.000            1.906    0.000
+C(genre)[T.Sci-Fi & Fantasy]          0.946  0.728            0.956    0.777
+C(lang)[T.ko]                         0.817  0.055            0.814    0.052
+C(lang)[T.es]                         1.070  0.513            1.070    0.517
+C(lang)[T.ja]                         1.269  0.157            1.253    0.184
+C(lang)[T.other]                      1.443  0.000            1.443    0.000
+vote_average_z                        0.769  0.000            0.765    0.000
+log_episodes_z                        0.871  0.001            0.872    0.001
+release_year_decade                   0.879  0.006            0.885    0.010
+Max |change in HR| = 0.019

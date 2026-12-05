@@ -1,23 +1,36 @@
-# Netflix Streaming Longevity Analysis
+# Netflix Top 10 Longevity (STA 160 Final Project)
 
-## Instructions for the Grader
-Run commands from the project root (`STA160_Final`) with Python and the required packages installed (`pandas`, `numpy`, `lifelines`, `statsmodels`, and `matplotlib`). The project data files are already in `data/`, so there is no need to rerun the TMDB download/API script.
+Which show features (genre, original language, TMDB rating, season-1 episode count,
+release timing) are associated with how long a TV show stays in the Netflix Global Top 10?
+Methods: Kaplan-Meier curves, log-rank tests, Cox proportional hazards regression.
 
-To reproduce the analyses and Cox regression figures, run:
-
+## Reproduce everything
 ```bash
-python build_master_dataset.py
-python cox_regression_model.py
-python cox_regression_model_no_rating.py
-python plot_cox_regression_combined_v2.py
-python plot_cox_rating_comparison_keep_censored.py
-python plot_cox_predicted_survival_v2.py
-python km_analysis.py
-python summary_statistics.py
-python eda_weeks_in_top10_plot.py
+pip install -r requirements.txt
+bash run_all.sh        # run from the project root; takes about a minute
 ```
+`run_all.sh` rebuilds the dataset and regenerates every figure/table in the report.
+No API key is needed: TMDB metadata is already saved in `data/`
+(`fetch_tmdb_metadata.py` is only for refreshing it).
 
-`build_master_dataset.py` rebuilds `data/master_netflix_analysis.csv` from the supplied Netflix and TMDB CSVs. The Cox plotting scripts read the saved model summaries and write figures in the project folder. `eda_weeks_in_top10_plot.py` generates `duration_hist.png`, a histogram of show counts by weeks in the Top 10. `fetch_tmdb_metadata.py` is only needed to refresh the TMDB metadata and requires network access and a TMDB API key.
+## Where each report result comes from
+| Report item | Script | Output |
+|---|---|---|
+| Sample accounting, correlations, release-month test, Schoenfeld count, dedup sensitivity | `report_numbers.py` | `tables/report_numbers.txt` |
+| Summary table, duration histogram | `summary_statistics.py`, `eda_weeks_in_top10_plot.py` | `dataset_summary_table.png`, `duration_hist.png` |
+| English vs. Korean KM + log-rank/Wilcoxon, genre log-rank (Bonferroni), drift check | `km_analysis.py` | `figures/`, `tables/` |
+| Cox model (with rating) | `cox_regression_model.py` | `cox_regression_summary_v2.csv` |
+| Cox model (without rating) | `cox_regression_model_no_rating.py` | `cox_regression_summary_no_rating.csv` |
+| Forest plots, predicted survival curves | `plot_cox_*.py` | `cox_forest_*.png`, `cox_predicted_survival_v2.png` |
+
+## Data and definitions
+- `data/all-weeks-global.tsv`: Netflix Top 10 weekly global data
+- `data/netflix_tmdb_metadata.csv`, `data/netflix_tmdb_season_metadata.csv`: TMDB metadata (genre, language, rating, release date, season-1 episodes).
+- `data/master_netflix_analysis.csv`: built by `build_master_dataset.py` (1,220 matched TV titles).
+- **Outcome**: elapsed weeks from a show's first Top 10 appearance to the end of its first run.
+  A run ends after a gap of at least 3 consecutive weeks off the chart (i.e., consecutive
+  appearances at least 4 weeks apart). Shows still charting at the data cutoff (2026-10-18)
+  are right-censored.
 
 ## Project Overview
 This project analyzes the key factors driving the chart longevity of TV shows on Netflix. By combining historical weekly global chart data from Netflix with external metadata from The Movie Database (TMDB) and IMDb, we apply exploratory data analysis, survival analysis, and statistical regression to quantify how content characteristics (such as genre, runtime, episode count, and season count) and audience ratings influence how long a show remains in the Global Top 10.

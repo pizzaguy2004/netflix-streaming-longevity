@@ -99,7 +99,7 @@ ax.grid(True, linestyle='--', alpha=0.5)
 
 add_at_risk_counts(kmf_en, kmf_ko, ax=ax)
 plt.tight_layout()
-plt.show()
+plt.savefig('km_english_vs_korean.png', dpi=200)
 plt.close()
 
 
@@ -157,7 +157,7 @@ ax.grid(True, linestyle='--', alpha=0.5)
 
 add_at_risk_counts(kmf_en, kmf_ko, ax=ax)
 plt.tight_layout()
-plt.show()
+plt.savefig('km_single_vs_multi.png', dpi=200)
 plt.close()
 
 
@@ -235,5 +235,5 @@ ax.set_xlim(0, 18)
 ax.grid(True, linestyle='--', alpha=0.5)
 ax.legend(loc='upper right', frameon=True)
 plt.tight_layout()
-plt.show()
+plt.savefig('km_by_genre.png', dpi=200)
 plt.close()
