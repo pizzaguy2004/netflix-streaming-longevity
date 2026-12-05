@@ -6,8 +6,10 @@ Methods: Kaplan-Meier curves, log-rank tests, Cox proportional hazards regressio
 
 ## Reproduce everything
 ```bash
-pip install -r requirements.txt
-bash run_all.sh        # run from the project root; takes about a minute
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+bash run_all.sh
 ```
 `run_all.sh` rebuilds the dataset and regenerates every figure/table in the report.
 No API key is needed: TMDB metadata is already saved in `data/`
