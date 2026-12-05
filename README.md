@@ -18,7 +18,7 @@ No API key is needed: TMDB metadata is already saved in `data/`
 |---|---|---|
 | Sample accounting, correlations, release-month test, Schoenfeld count, dedup sensitivity | `report_numbers.py` | `tables/report_numbers.txt` |
 | Summary table, duration histogram | `summary_statistics.py`, `eda_weeks_in_top10_plot.py` | `dataset_summary_table.png`, `duration_hist.png` |
-| English vs. Korean KM + log-rank/Wilcoxon, genre log-rank (Bonferroni), drift check | `km_analysis.py` | `figures/`, `tables/` |
+| English vs. Korean KM + log-rank/Wilcoxon, genre log-rank (Bonferroni), drift check | `km_analysis.py` | , `tables/` |
 | Cox model (with rating) | `cox_regression_model.py` | `cox_regression_summary_v2.csv` |
 | Cox model (without rating) | `cox_regression_model_no_rating.py` | `cox_regression_summary_no_rating.csv` |
 | Forest plots, predicted survival curves | `plot_cox_*.py` | `cox_forest_*.png`, `cox_predicted_survival_v2.png` |

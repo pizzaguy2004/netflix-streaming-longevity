@@ -1,6 +1,6 @@
+#!/usr/bin/env bash
 # Reproduces every table, figure and number in the report.
 # Run from the project root:  bash run_all.sh
-#!/usr/bin/env bash
 set -euo pipefail
 export MPLBACKEND=Agg
 
