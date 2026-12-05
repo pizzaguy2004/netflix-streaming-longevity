@@ -3,20 +3,6 @@
 
 # Setup: put master_netflix_analysis.csv in a "data" folder next to this script, then run:
 #     python cox_regression_model_no_rating.py
-# Missing packages are installed automatically below. To install them yourself:
-#     pip install numpy pandas lifelines statsmodels
-
-import importlib.util
-import subprocess
-import sys
-
-REQUIRED = {"numpy": "numpy", "pandas": "pandas",
-            "lifelines": "lifelines", "statsmodels": "statsmodels"}
-_missing = [pip_name for mod, pip_name in REQUIRED.items()
-            if importlib.util.find_spec(mod) is None]
-if _missing:
-    print(f"Installing missing packages: {', '.join(_missing)}")
-    subprocess.check_call([sys.executable, "-m", "pip", "install", *_missing])
 
 import warnings
 from pathlib import Path
